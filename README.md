@@ -2,13 +2,21 @@
 
 Minecraft Java 版 1.21.1 的非官方 Axiom 客户端附属模组。用笔刷平滑雪层、沿路径绘制方块状态渐变、批量替换材料，或一次调整多个图章和控制点。
 
-**1.0.13** · 模组 ID `niuma_axiom_tools` · [使用指南](docs/使用指南.md) · [构建与测试](BUILDING.md) · [游戏内测试清单](docs/游戏内测试.md)
+**1.0.14** · 模组 ID `niuma_axiom_tools` · [使用指南](docs/使用指南.md) · [构建与测试](BUILDING.md) · [游戏内测试清单](docs/游戏内测试.md)
 
 ## 玩家下载
 
-**[直接下载 1.0.13 的 JAR · Minecraft 1.21.1](https://github.com/Blankyuu/pp_AxiomTools/releases/download/v1.0.13/pp_AxiomTools-MC1.21.1.jar)**　·　[查看全部版本](https://github.com/Blankyuu/pp_AxiomTools/releases)
+**[直接下载 1.0.14 的 JAR · Minecraft 1.21.1](https://github.com/Blankyuu/pp_AxiomTools/releases/download/v1.0.14/pp_AxiomTools-MC1.21.1.jar)**　·　[查看全部版本](https://github.com/Blankyuu/pp_AxiomTools/releases)
 
 点击上面的下载链接，保存 `pp_AxiomTools-MC1.21.1.jar`，无需解压或编译。如果进入版本页面，请在 **Assets** 下点以 `.jar` 结尾的文件。名称中有 `source` 的压缩包供开发者使用。
+
+## 1.0.14 更新说明
+
+状态平滑和状态渐变启用增减后，预览会检查上下相邻的整数 layers。下格未满时不能再往上叠。使用双向、只选 layers、开启「减少方块」，上下两格都在可编辑范围、同种且其他属性相同、上方为空时，按计算后的总层数从下往上合并。上限从当前方块读取。例如 8 层制的 1+1 合为下格 2 层，5+5 合为 8+2。合并不会越过主体和外围边界。
+
+关闭减块不会主动清空上格。遇到蒙版、受保护方块、冲突或不允许的结果时，保留原有满层支撑或跳过不安全的列。两个开关都关时保留旧版行为。仅处理这一笔涉及的格子，不扫描世界。
+
+升级前请备份世界和预设。本版沿用 1.0.13 的工具与预设格式。若用过已撤回的 1.1.0，请单独保留该版预设，改用 1.0.x 预设。1.1.0 的找平、铺装、自动粗糙度、多节点和多格编辑未纳入此版。已放置的方块不会自动修复。
 
 ## 可以做什么
 

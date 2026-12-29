@@ -52,7 +52,7 @@ public class Build {
             entries.put(classes.relativize(p).toString().replace('\\','/'), p);
         for (String name : List.of("fabric.mod.json", "niuma_axiom_tools.mixins.json"))
             entries.put(name, Path.of("src/main/resources", name));
-        Path artifact = out.resolve("[Axiom附属]pp_AxiomTools-1.0.13-MC1.21.1.jar");
+        Path artifact = out.resolve("[Axiom附属]pp_AxiomTools-1.0.14-MC1.21.1.jar");
         try (var zip = new ZipOutputStream(Files.newOutputStream(artifact, StandardOpenOption.CREATE_NEW))) {
             for (var entry : entries.entrySet()) {
                 var member = new ZipEntry(entry.getKey());

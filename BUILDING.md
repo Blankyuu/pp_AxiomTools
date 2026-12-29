@@ -1,4 +1,4 @@
-# 从源码构建 1.0.13
+# 从源码构建 1.0.14
 
 使用完整的 **JDK 21**。在仓库根目录运行 `java -version` 和 `javac -version`，两者都应为 21。脚本使用 JDK 的源码启动模式，无需 Gradle、旧版附属或游戏存档。
 
@@ -25,12 +25,12 @@ Gson、fastutil、JOML 和 Guava 可按坐标从 [Maven Central](https://central
 java Build.java libs build/local
 ```
 
-也可直接执行 `java Build.java`，脚本在 `build/` 内为每次编译创建独立目录。输出目录中仅 `[Axiom附属]pp_AxiomTools-1.0.13-MC1.21.1.jar` 是附属成品。中间文件只供本地编译使用，勿上传整个输出目录。
+也可直接执行 `java Build.java`，脚本在 `build/` 内为每次编译创建独立目录。输出目录中仅 `[Axiom附属]pp_AxiomTools-1.0.14-MC1.21.1.jar` 是附属成品。中间文件只供本地编译使用，勿上传整个输出目录。
 
 - `src/main/java/niuma/axiom/` 为附属代码，含 8 个 Mixin。`src/main/resources/` 为两份 Fabric 配置。
 - `src/compileOnly/java/` 只提供编译所需的 Minecraft 与 Fabric 类型签名，包含空构造器和无实现的方法声明。它们不提供游戏功能，也不进入成品。
 - 构建时从本地 Axiom 原件中读取内嵌的客户端 API 到输出目录。只将 `niuma/axiom/` 下的类和两份 JSON 装入附属 JAR。
-- 1.0.13 参考构建共 213 个类、2 份资源。参考 SHA-256 为 `03d3ac3ce2d76fa169c60389bc97aaa4157b10e3a82051a7837c0f67487aa60c`。不同 JDK 补丁版本可能影响字节结果。
+- 1.0.14 参考构建共 215 个类、2 份资源。参考 SHA-256 为 `47d5c1dc007a3600bffb0ce89c071d671e654d5fd4a2d84dc704c56b6684baca`。不同 JDK 补丁版本可能影响字节结果。
 
 ## 3. 离线测试
 
@@ -45,6 +45,6 @@ java -cp "build/local/tests;build/local/classes;libs/*;build/local/axiomclientap
 
 ## 4. 核对公开下载文件
 
-1.0.13 的 Release 附件名为 `pp_AxiomTools-MC1.21.1.jar`。它与本地构建生成的带版本号文件内容相同，安装时二选一。可用 PowerShell 的 `Get-FileHash -LiteralPath 'pp_AxiomTools-MC1.21.1.jar' -Algorithm SHA256` 与本版本发布页的 SHA256.txt 对照。
+1.0.14 的 Release 附件名为 `pp_AxiomTools-MC1.21.1.jar`。它与本地构建生成的带版本号文件内容相同，安装时二选一。可用 PowerShell 的 `Get-FileHash -LiteralPath 'pp_AxiomTools-MC1.21.1.jar' -Algorithm SHA256` 与本版本发布页的 SHA256.txt 对照。
 
 分发本版本时请保留许可和版权通知，并与 JAR 并列提供对应源码。若改动代码，应重新编译、更新版本与校验值，并提供实际生成该 JAR 的源码和构建脚本。
