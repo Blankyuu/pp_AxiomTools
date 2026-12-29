@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "niuma.axiom.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "Manager",
+    "Brush",
+    "Noise",
+    "Stamps",
+    "Paths",
+    "Models",
+    "Rulers",
+    "Boxes"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "niuma_axiom_tools",
+  "version": "1.0.13",
+  "name": "pp_AxiomTools",
+  "description": "状态平滑工具、状态渐变、选区与诊断预览、批量替换、图章与控制点多选、噪声预览修复",
+  "environment": "client",
+  "mixins": [
+    "niuma_axiom_tools.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "axiom": "=6.2.1",
+    "fabric-api": "*",
+    "fabricloader": ">=0.14.21"
+  }
+}
+
