@@ -1,0 +1,14 @@
+/libs/
+/build/
+/out/
+*.jar
+*.class
+*.zip
+*.log
+.env*
+*.iml
+.idea/
+.vscode/
+.gradle/
+.DS_Store
+Thumbs.db
