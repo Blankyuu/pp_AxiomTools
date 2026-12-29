@@ -190,7 +190,7 @@ final class NatSession implements Step<Changes>,Commit {
             if(!engine.advance(new Slice(slice.untilNanos(),slice.stop(),this::charge)))return false;
             job=engine.job();
             prepared=engine.result();
-            if(removed==null&&!engine.overflow.isEmpty()){
+            if(removed==null&&(!engine.overflow.isEmpty()||engine.layerEdits())){
                 if(terrain==null)terrain=new NatVertical(engine,reads,targets,volume,progress,valid);
                 if(!terrain.advance(slice))return false;
                 prepared=terrain.result();

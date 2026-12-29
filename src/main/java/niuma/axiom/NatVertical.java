@@ -24,6 +24,7 @@ final class NatVertical implements Step<Changes> {
     private NatSession second;
     private Changes result;
     private Iterator<P> merging;
+    private NatLayerStack stacks;
     NatVertical(NatEngine engine,NatReadSet reads,List<P> targets,long volume,
                 Consumer<Progress> progress,BooleanSupplier valid){
         this.engine=engine;this.reads=reads;this.targets=targets;this.volume=volume;
@@ -121,6 +122,10 @@ final class NatVertical implements Step<Changes> {
                 count("RESMOOTHED");
             }
         }
+        if(engine.layerEdits()||!engine.overflow.isEmpty()){
+            if(stacks==null)stacks=new NatLayerStack(engine,reads,rows,columns.keySet(),counts);
+            if(!stacks.advance(slice))return false;
+        }
         if(engine.gradient()){
             long core=rows.keySet().stream().filter(engine::core).count();
             counts.put("H_CHANGED",(long)rows.size());
@@ -131,9 +136,10 @@ final class NatVertical implements Step<Changes> {
         counts.put("skipped",Math.max(0L,targets.size()-rows.size()+counts.getOrDefault("ADDED",0L)));
         var first=engine.result();
         var details=new ArrayList<Diagnostic>();
-        for(var d:first.points())if(!lower.contains(d.pos())&&!reads.vertical.containsKey(d.pos()))details.add(d);
+        for(var d:first.points())if(!lower.contains(d.pos())&&!reads.vertical.containsKey(d.pos())
+            &&(stacks==null||!stacks.adjusted(d.pos())))details.add(d);
         if(second!=null)for(var d:second.result().points())
-            if(lower.contains(d.pos())&&details.size()<SmoothStroke.MAX_CHANGES)details.add(d);
+            if(lower.contains(d.pos())&&(stacks==null||!stacks.adjusted(d.pos()))&&details.size()<SmoothStroke.MAX_CHANGES)details.add(d);
         result=new Changes(first.stamp(),rows,details,counts);
         return true;
     }

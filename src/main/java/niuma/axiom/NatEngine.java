@@ -39,6 +39,26 @@ final class NatEngine implements Step<Changes> {
     }
     boolean gradient(){return path!=null;}
     boolean core(P p){return gradient!=null&&gradient.core(p);}
+    boolean layerEdits(){
+        return modifiers.vertical()&&job.keys().stream().anyMatch(k->k.columns().contains("layers"));
+    }
+    // Packing is an edit, not a shortcut around a key's native domain or policy.
+    boolean canPack(P p,State desired){
+        if(!modifiers.remove()||job.keys().size()!=1)return false;
+        var key=job.keys().getFirst();
+        var site=snapshot.at(p);
+        if(!site.writable()||key.ring()||!key.columns().equals(List.of("layers"))||
+           key.direction()!=Direction.BOTH||!bindings.enabled(key))return false;
+        var old=bindings.center(key,site.state());
+        if(!old.found())return false;
+        var q=new Query(new Frame(job,1,snapshot),p,key,old.value());
+        if(!policy.rights(q,p,site,site,old.value()).write())return false;
+        if(desired.equals(NatVertical.AIR))return true;
+        var idx=bindings.center(key,desired);
+        return idx.found()&&policy.candidate(q,idx.value())&&
+            remaining(key.id(),site.state(),idx.value()).map(r->
+                desired.values().get("layers").equals(r.values().get("layers"))).orElse(false);
+    }
     Optional<Row> remaining(String id,State dest,int i){
         var key=byId.get(id);
         if(key==null||i<0||i>=key.rows().size()||key.rows().get(i).w()<=0)return Optional.empty();
