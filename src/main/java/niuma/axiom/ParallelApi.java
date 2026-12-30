@@ -7,7 +7,7 @@ import com.moulberry.axiom.tools.Tool;
 import static niuma.axiom.SmoothStroke.P;
 import static niuma.axiom.SmoothSettings.*;
 
-/** P1 contracts, internal to niuma_axiom_tools. No world, UI registration or network code. */
+/** P1 contracts, internal to pp_axiomtools. No world, UI registration or network code. */
 final class ParallelApi {
     private ParallelApi() {}
     static final int VERSION=1;
