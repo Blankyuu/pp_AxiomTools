@@ -2,9 +2,13 @@
 
 Minecraft Java 版 1.21.1 的非官方 Axiom 客户端附属模组。用笔刷平滑雪层、沿路径绘制方块状态渐变、批量替换材料，或一次调整多个图章和控制点。
 
-**1.0.14** · 模组 ID `niuma_axiom_tools` · [使用指南](docs/使用指南.md) · [构建与测试](BUILDING.md) · [游戏内测试清单](docs/游戏内测试.md)
+**1.0.15** · 模组 ID `pp_axiomtools` · [使用指南](docs/使用指南.md) · [构建与测试](BUILDING.md) · [游戏内测试清单](docs/游戏内测试.md)
 
-## 玩家下载
+## 1.0.15 更新说明
+
+1.0.15 将模组 ID 从 niuma_axiom_tools 改为 pp_axiomtools，显示名仍为 pp_AxiomTools。请先移出旧版再安装，禁止共存。保留原预设目录。外部依赖请改用新 ID。回退时换回 1.0.14。
+
+## 玩家下载（上一版）
 
 **[直接下载 1.0.14 的 JAR · Minecraft 1.21.1](https://github.com/Blankyuu/pp_AxiomTools/releases/download/v1.0.14/pp_AxiomTools-MC1.21.1.jar)**　·　[查看全部版本](https://github.com/Blankyuu/pp_AxiomTools/releases)
 
